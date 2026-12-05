@@ -49,11 +49,6 @@ namespace GameDonkeyLib
             base.Init();
 
             ThumbstickDirection = Vector2.Zero;
-            Reset();
-        }
-        public override void Reset()
-        {
-            base.Reset();
         }
 
         public override void Update()
