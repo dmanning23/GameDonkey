@@ -8,6 +8,7 @@ namespace GameDonkeyLib
         #region Properties
         public ActionDirection Velocity { get; set; }
         public float MinYVelocity { get; set; }
+        public bool DragAlongVelocity { get; set; } = false;
 
         #endregion //Properties
 
@@ -24,6 +25,7 @@ namespace GameDonkeyLib
         {
             Velocity = new ActionDirection(actionModel.Direction);
             MinYVelocity = actionModel.MinYVelocity;
+            DragAlongVelocity = actionModel.DragAlongVelocity;
         }
 
         public ConstantDeccelerationAction(BaseObject owner, BaseActionModel actionModel) :

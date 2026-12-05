@@ -838,31 +838,47 @@ namespace GameDonkeyLib
                 return;
             }
 
-            //Get teh acceleration
-            var decceleration = (DeccelAction.GetVelocity() * CharacterClock.TimeDelta);
-
-            //set the y velocity
-            if (Velocity.Y <= DeccelAction.MinYVelocity)
+            if (DeccelAction.DragAlongVelocity)
             {
-                decceleration.Y = Velocity.Y + Math.Abs(decceleration.Y);
-                _velocity.Y = MathHelper.Clamp(decceleration.Y, Velocity.Y, DeccelAction.MinYVelocity);
+                var speed = Velocity.Length();
+                if (0.0f == speed)
+                {
+                    return;
+                }
+
+                var dragVector = DeccelAction.Velocity.Velocity;
+                var drag = Math.Max(Math.Abs(dragVector.X), Math.Abs(dragVector.Y)) * Scale * CharacterClock.TimeDelta;
+                var newSpeed = Math.Max(0.0f, speed - drag);
+                Velocity = Velocity * (newSpeed / speed);
             }
             else
             {
-                decceleration.Y = Velocity.Y - Math.Abs(decceleration.Y);
-                _velocity.Y = MathHelper.Clamp(decceleration.Y, DeccelAction.MinYVelocity, Velocity.Y);
-            }
+                //Get teh acceleration
+                var decceleration = (DeccelAction.GetVelocity() * CharacterClock.TimeDelta);
 
-            //set the X velocity
-            if (Velocity.X <= 0.0f)
-            {
-                decceleration.X = Velocity.X + Math.Abs(decceleration.X);
-                _velocity.X = MathHelper.Clamp(decceleration.X, Velocity.X, 0.0f);
-            }
-            else
-            {
-                decceleration.X = Velocity.X - Math.Abs(decceleration.X);
-                _velocity.X = MathHelper.Clamp(decceleration.X, 0.0f, Velocity.X);
+                //set the y velocity
+                if (Velocity.Y <= DeccelAction.MinYVelocity)
+                {
+                    decceleration.Y = Velocity.Y + Math.Abs(decceleration.Y);
+                    _velocity.Y = MathHelper.Clamp(decceleration.Y, Velocity.Y, DeccelAction.MinYVelocity);
+                }
+                else
+                {
+                    decceleration.Y = Velocity.Y - Math.Abs(decceleration.Y);
+                    _velocity.Y = MathHelper.Clamp(decceleration.Y, DeccelAction.MinYVelocity, Velocity.Y);
+                }
+
+                //set the X velocity
+                if (Velocity.X <= 0.0f)
+                {
+                    decceleration.X = Velocity.X + Math.Abs(decceleration.X);
+                    _velocity.X = MathHelper.Clamp(decceleration.X, Velocity.X, 0.0f);
+                }
+                else
+                {
+                    decceleration.X = Velocity.X - Math.Abs(decceleration.X);
+                    _velocity.X = MathHelper.Clamp(decceleration.X, 0.0f, Velocity.X);
+                }
             }
         }
 

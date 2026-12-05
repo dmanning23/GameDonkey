@@ -19,6 +19,7 @@ namespace GameDonkeyLib
 
         public float MinYVelocity { get; set; }
         public DirectionActionModel Direction { get; set; }
+        public bool DragAlongVelocity { get; set; } = false;
 
         #endregion //Properties
 
@@ -32,6 +33,7 @@ namespace GameDonkeyLib
         public ConstantDeccelerationActionModel(ConstantDeccelerationAction action) : base(action)
         {
             MinYVelocity = action.MinYVelocity;
+            DragAlongVelocity = action.DragAlongVelocity;
             Direction = new DirectionActionModel(action.Velocity);
         }
 
@@ -62,6 +64,11 @@ namespace GameDonkeyLib
                         Direction.DirectionType = EDirectionType.Relative;
                     }
                     break;
+                case "dragalongvelocity":
+                    {
+                        DragAlongVelocity = Convert.ToBoolean(value);
+                    }
+                    break;
                 case "direction":
                     {
                         XmlFileBuddy.ReadChildNodes(node, Direction.ParseXmlNode);
@@ -78,6 +85,7 @@ namespace GameDonkeyLib
         protected override void WriteActionXml(XmlTextWriter xmlWriter)
         {
             xmlWriter.WriteAttributeString("MinYVelocity", MinYVelocity.ToString());
+            xmlWriter.WriteAttributeString("DragAlongVelocity", DragAlongVelocity.ToString());
             Direction.WriteXmlNodes(xmlWriter);
         }
 
