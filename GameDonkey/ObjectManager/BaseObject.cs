@@ -830,7 +830,7 @@ namespace GameDonkeyLib
             }
         }
 
-        protected void Deccelerate()
+        protected virtual void Deccelerate()
         {
             //Is this character decclerating?
             if (null == DeccelAction)
@@ -866,7 +866,7 @@ namespace GameDonkeyLib
             }
         }
 
-        public void ApplyRotation()
+        public virtual void ApplyRotation()
         {
             //Is this character rotating?
             if (0.0f == RotationPerSecond)
